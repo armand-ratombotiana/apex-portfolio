@@ -1,0 +1,1111 @@
+     1→/**
+     2→ * Centralized portfolio content model.
+     3→ * All sections consume this data to keep copy consistent and maintainable.
+     4→ */
+     5→
+     6→export const profile = {
+     7→  name: "Adrian Cole",
+     8→  initials: "AC",
+     9→  role: "Senior Oracle APEX Developer & Technical Lead",
+    10→  subroles: [
+    11→    "Enterprise Application Architect",
+    12→    "Oracle Database Engineer",
+    13→    "PL/SQL Engineer",
+    14→    "Solution Designer",
+    15→    "DevOps Practitioner",
+    16→  ],
+    17→  tagline:
+    18→    "Architecting Enterprise Applications Powered by Oracle Technology",
+    19→  supporting:
+    20→    "Senior Oracle APEX Developer and Technical Lead designing secure, scalable business systems used by thousands of enterprise users — from data model to deployment.",
+    21→  location: "Nairobi, Kenya · Remote / Hybrid",
+    22→  availability: "Open to enterprise architecture & technical lead engagements",
+    23→  email: "adrian.cole@enterprise-architect.dev",
+    24→  yearsExperience: 11,
+    25→  usersServed: "3,500+",
+    26→  applicationsDelivered: 40,
+    27→  systemsIntegrated: 25,
+    28→} as const;
+    29→
+    30→export const heroMetrics = [
+    31→  { value: "3,500+", label: "Enterprise users served", sub: "Across mission-critical business systems" },
+    32→  { value: "40+", label: "Applications delivered", sub: "Full lifecycle, production-grade" },
+    33→  { value: "11", label: "Years on Oracle stack", sub: "APEX, PL/SQL, ORDS, Database" },
+    34→  { value: "99.9%", label: "Production uptime", sub: "Owned from build to operate" },
+    35→] as const;
+    36→
+    37→export const trustIndicators = [
+    38→  "Oracle APEX 22.2 / 24.1",
+    39→  "Oracle Database 19c · 23ai",
+    40→  "ORDS REST Services",
+    41→  "Kubernetes · Docker",
+    42→  "CI/CD Pipelines",
+    43→  "OAuth 2.0 · LDAP · SSO",
+    44→] as const;
+    45→
+    46→export type Capability = {
+    47→  icon: string;
+    48→  title: string;
+    49→  description: string;
+    50→  bullets: string[];
+    51→};
+    52→
+    53→export const capabilities: Capability[] = [
+    54→  {
+    55→    icon: "Layout",
+    56→    title: "Enterprise Application Architecture",
+    57→    description:
+    58→      "End-to-end design of business-critical applications — from domain modeling and information architecture to deployment topology and operational ownership.",
+    59→    bullets: [
+    60→      "Solution design & architectural decision records",
+    61→      "Multi-layer application architecture (UI / logic / data)",
+    62→      "Non-functional requirements engineering (scale, security, availability)",
+    63→      "Full lifecycle ownership: design → build → ship → operate",
+    64→    ],
+    65→  },
+    66→  {
+    67→    icon: "Database",
+    68→    title: "Oracle Database Engineering",
+    69→    description:
+    70→      "Designing data platforms, not only tables. Schema design, PL/SQL architecture, performance tuning, and integrity guarantees for systems of record.",
+    71→    bullets: [
+    72→      "Relational & dimensional data modeling",
+    73→      "PL/SQL packages, procedures, functions, triggers",
+    74→      "Execution plan analysis & query optimization",
+    75→      "Partitioning, indexing strategy, auditing, security",
+    76→    ],
+    77→  },
+    78→  {
+    79→    icon: "Code2",
+    80→    title: "Oracle APEX Delivery",
+    81→    description:
+    82→      "Treating APEX as an enterprise application platform — not a low-code toy. Interactive grids, dynamic actions, shared components, and hardened deployment.",
+    83→    bullets: [
+    84→      "Interactive reports & grids at enterprise scale",
+    85→      "Authentication schemes & authorization policies",
+    86→      "Session state management & performance optimization",
+    87→      "Versioned, repeatable deployment pipelines",
+    88→    ],
+    89→  },
+    90→  {
+    91→    icon: "Network",
+    92→    title: "Integration Architecture",
+    93→    description:
+    94→      "Connecting APEX and Oracle systems to the wider enterprise through ORDS REST, OAuth, LDAP, SSO, and reliable data synchronization with legacy platforms.",
+    95→    bullets: [
+    96→      "ORDS REST API design & governance",
+    97→      "OAuth 2.0, JWT, LDAP, SSO integration",
+    98→      "Legacy & third-party system integration",
+    99→      "Event-driven & batch data synchronization",
+   100→    ],
+   101→  },
+   102→  {
+   103→    icon: "Container",
+   104→    title: "DevOps & Platform Engineering",
+   105→    description:
+   106→      "Owning delivery from development to production — containerized environments, CI/CD automation, monitoring, and disciplined environment management.",
+   107→    bullets: [
+   108→      "Docker & Kubernetes for application platform services",
+   109→      "Git-based CI/CD pipelines with gated releases",
+   110→      "Infrastructure automation & environment parity",
+   111→      "Monitoring, logging, backup & recovery strategy",
+   112→    ],
+   113→  },
+   114→  {
+   115→    icon: "ShieldCheck",
+   116→    title: "Security & Governance",
+   117→    description:
+   118→      "Defense-in-depth for enterprise data — least-privilege schemas, row-level security, auditing, and secure credential handling across environments.",
+   119→    bullets: [
+   120→      "Role-based access control & row-level security",
+   121→      "Credential vaulting & secrets management",
+   122→      "Auditing, traceability & compliance readiness",
+   123→      "Secure SDLC & dependency governance",
+   124→    ],
+   125→  },
+   126→];
+   127→
+   128→export type CaseStudy = {
+   129→  id: string;
+   130→  title: string;
+   131→  domain: string;
+   132→  summary: string;
+   133→  context: string;
+   134→  scale: string;
+   135→  role: string[];
+   136→  challenge: string;
+   137→  challengePoints: string[];
+   138→  architecture: {
+   139→    description: string;
+   140→    layers: { node: string; detail: string }[];
+   141→  };
+   142→  decisions: {
+   143→    problem: string;
+   144→    options: { name: string; note: string }[];
+   145→    decision: string;
+   146→    tradeoff: string;
+   147→    result: string;
+   148→  }[];
+   149→  stack: string[];
+   150→  impactBusiness: string[];
+   151→  impactTechnical: string[];
+   152→  metrics: { value: string; label: string }[];
+   153→};
+   154→
+   155→export const caseStudies: CaseStudy[] = [
+   156→  {
+   157→    id: "workforce-operations",
+   158→    title: "Enterprise Workforce Operations Platform",
+   159→    domain: "Public Sector · HR & Workforce Management",
+   160→    summary:
+   161→      "A mission-critical APEX platform managing workforce records, approvals, and operational reporting for 3,500+ daily users across distributed departments.",
+   162→    context:
+   163→      "A large operational agency needed a unified system to replace fragmented spreadsheets and legacy forms. The platform had to support concurrent transactional load, complex approval workflows, and auditable reporting — all under strict access control.",
+   164→    scale: "3,500+ daily users · 1.2M+ records · 24/7 operations",
+   165→    role: ["Technical Lead", "Architect", "Database Engineer", "APEX Developer"],
+   166→    challenge:
+   167→      "The existing process relied on disconnected spreadsheets and a brittle legacy form system. Approvals were manual, reporting was reactive, and data integrity could not be guaranteed under concurrent edits.",
+   168→    challengePoints: [
+   169→      "Manual, paper-driven approval workflows causing weeks of delay",
+   170→      "No single source of truth — data scattered across departments",
+   171→      "Concurrent edits corrupting records during peak operational windows",
+   172→      "No auditable trail for regulatory compliance",
+   173→      "Reporting required manual extraction and reconciliation",
+   174→    ],
+   175→    architecture: {
+   176→      description:
+   177→        "A layered architecture separating presentation (APEX), business logic (PL/SQL packages), data (Oracle schema with row-level security), and integration (ORDS REST to adjacent systems).",
+   178→      layers: [
+   179→        { node: "Users (3,500+)", detail: "Browser, SSO-authenticated sessions" },
+   180→        { node: "Oracle APEX Application", detail: "Interactive grids, dynamic actions, shared components" },
+   181→        { node: "ORDS REST Layer", detail: "APIs for integration & automation" },
+   182→        { node: "PL/SQL Business Packages", detail: "Transactional logic, validations, workflow engine" },
+   183→        { node: "Oracle Database", detail: "Schema, row-level security, auditing, indexes" },
+   184→        { node: "Enterprise Systems", detail: "LDAP/SSO, HR core, notifications, archival" },
+   185→      ],
+   186→    },
+   187→    decisions: [
+   188→      {
+   189→        problem: "How to guarantee data integrity under concurrent edits across departments",
+   190→        options: [
+   191→          { name: "Optimistic locking in APEX", note: "Simple but shifts conflict resolution to users" },
+   192→          { name: "Pessimistic row locks", note: "Safe but limits concurrency under load" },
+   193→          { name: "PL/SQL transactional packages with row-level locking", note: "Controlled, auditable, performant" },
+   194→        ],
+   195→        decision:
+   196→          "Encapsulated all mutations in PL/SQL packages using explicit transactions and row-level locks, exposed to APEX as processes.",
+   197→        tradeoff:
+   198→          "More engineering discipline required, but gave deterministic behavior and a single auditable mutation path.",
+   199→        result:
+   200→          "Zero data corruption incidents over 18 months in production under peak concurrent load.",
+   201→      },
+   202→      {
+   203→        problem: "How to enforce department-scoped access without spreading rules across the UI",
+   204→        options: [
+   205→          { name: "Application-level filters in every report", note: "Error-prone, easy to miss" },
+   206→          { name: "Database views per department", note: "Proliferates objects" },
+   207→          { name: "Virtual Private Database / row-level security policies", note: "Centralized, enforced at the database" },
+   208→        ],
+   209→        decision:
+   210→          "Implemented row-level security policies on core tables, scoped by session context set at login.",
+   211→        tradeoff:
+   212→          "Added complexity to schema management, but eliminated an entire class of data-leak bugs.",
+   213→        result:
+   214→          "Access control enforced consistently regardless of how data is queried — including direct SQL.",
+   215→      },
+   216→      {
+   217→        problem: "How to automate deployment without disrupting a 24/7 system",
+   218→        options: [
+   219→          { name: "Manual SQL*Plus scripts run by DBAs", note: "Slow, inconsistent, no rollback" },
+   220→          { name: "APEX builder export/import", note: "Manual, hard to version" },
+   221→          { name: "Versioned build scripts in CI/CD with blue-green APEX builds", note: "Repeatable, auditable" },
+   222→        ],
+   223→        decision:
+   224→          "Built a CI/CD pipeline exporting APEX applications and PL/SQL via SQLcl, with automated smoke tests before release.",
+   225→        tradeoff:
+   226→          "Required upfront investment in pipeline tooling, but removed release-day risk entirely.",
+   227→        result:
+   228→          "Release frequency moved from monthly to weekly with zero unplanned downtime.",
+   229→      },
+   230→    ],
+   231→    stack: [
+   232→      "Oracle APEX 22.2",
+   233→      "Oracle Database 19c",
+   234→      "PL/SQL",
+   235→      "ORDS",
+   236→      "REST APIs",
+   237→      "LDAP / SSO",
+   238→      "SQLcl",
+   239→      "Git CI/CD",
+   240→      "Docker (build agents)",
+   241→    ],
+   242→    impactBusiness: [
+   243→      "Reduced approval cycle time from weeks to hours through automated workflows",
+   244→      "Provided real-time operational visibility replacing manual report extraction",
+   245→      "Eliminated data conflicts that previously required reconciliation effort",
+   246→      "Enabled auditable compliance reporting for regulatory reviews",
+   247→    ],
+   248→    impactTechnical: [
+   249→      "Zero data corruption incidents across 18 months of production use",
+   250→      "Row-level security enforced at the database, eliminating data-leak surface area",
+   251→      "Automated, repeatable deployment pipeline replacing manual DBA scripts",
+   252→      "Scalable architecture handling 3,500+ concurrent users on existing infrastructure",
+   253→    ],
+   254→    metrics: [
+   255→      { value: "3,500+", label: "Daily active users" },
+   256→      { value: "1.2M+", label: "Records managed" },
+   257→      { value: "0", label: "Data corruption incidents" },
+   258→      { value: "99.9%", label: "Uptime maintained" },
+   259→    ],
+   260→  },
+   261→  {
+   262→    id: "financial-reconciliation",
+   263→    title: "Financial Reconciliation & Reporting System",
+   264→    domain: "Financial Services · Reconciliation",
+   265→    summary:
+   266→      "A high-throughput reconciliation platform processing daily financial transactions with automated matching, exception management, and executive dashboards.",
+   267→    context:
+   268→      "A finance operation needed to reconcile high volumes of daily transactions across multiple source systems, with exceptions routed for review and executives requiring same-day visibility.",
+   269→    scale: "120K+ transactions/day · 8 source systems · T+1 reporting",
+   270→    role: ["Architect", "Database Engineer", "Integration Owner"],
+   271→    challenge:
+   272→      "Reconciliation was manual, spreadsheet-based, and could not keep pace with growing transaction volume. Exceptions were missed, and reporting lagged operational reality by days.",
+   273→    challengePoints: [
+   274→      "Manual matching of 120K+ daily transactions across 8 source systems",
+   275→      "Exceptions discovered days late, increasing financial risk",
+   276→      "No unified data model across heterogeneous source formats",
+   277→      "Executive reporting lagged operations by 2–3 days",
+   278→    ],
+   279→    architecture: {
+   280→      description:
+   281→        "A staged data pipeline: ingestion via ORDS REST into staging tables, deterministic matching in PL/SQL packages, exception queues surfaced in APEX, and executive dashboards fed by materialized views.",
+   282→      layers: [
+   283→        { node: "Source Systems (8)", detail: "Core banking, payments, card, ledger" },
+   284→        { node: "ORDS REST Ingestion", detail: "Scheduled & event-driven loads" },
+   285→        { node: "Staging & Matching Engine", detail: "PL/SQL packages, deterministic rules" },
+   286→        { node: "Exception Queue (APEX)", detail: "Analyst review & disposition" },
+   287→        { node: "Materialized Views", detail: "Aggregated executive dashboards" },
+   288→        { node: "Oracle Database", detail: "Partitioned by date, indexed for scan performance" },
+   289→      ],
+   290→    },
+   291→    decisions: [
+   292→      {
+   293→        problem: "How to match 120K+ transactions daily deterministically and fast",
+   294→        options: [
+   295→          { name: "Row-by-row procedural matching", note: "Correct but too slow at volume" },
+   296→          { name: "External ETL tool", note: "Adds licensing & operational overhead" },
+   297→          { name: "Set-based PL/SQL matching with indexed join keys", note: "Leverages database engine, auditable" },
+   298→        ],
+   299→        decision:
+   300→          "Designed set-based matching in PL/SQL using hash-partitioned staging tables and indexed join keys, with a rules table driving match precedence.",
+   301→        tradeoff:
+   302→          "Required careful index strategy, but kept everything inside the database for auditability.",
+   303→        result:
+   304→          "Full daily reconciliation completed in minutes instead of hours, with a complete match audit trail.",
+   305→      },
+   306→      {
+   307→        problem: "How to give executives same-day visibility without overloading the transactional system",
+   308→        options: [
+   309→          { name: "Live queries against transactional tables", note: "Contention risk during peak" },
+   310→          { name: "Nightly extract to a separate warehouse", note: "Still T+1, not same-day" },
+   311→          { name: "Materialized views refreshed on a controlled schedule", note: "Isolates reporting load" },
+   312→        ],
+   313→        decision:
+   314→          "Built materialized views refreshed on a controlled schedule with query rewrite enabled, feeding APEX dashboards.",
+   315→        tradeoff:
+   316→          "Slight reporting latency by design, but protected transactional performance during peak hours.",
+   317→        result:
+   318→          "Executive dashboards moved from T+2 to same-day with zero impact on transactional throughput.",
+   319→      },
+   320→    ],
+   321→    stack: [
+   322→      "Oracle APEX 22.2",
+   323→      "Oracle Database 19c",
+   324→      "PL/SQL",
+   325→      "ORDS REST",
+   326→      "Materialized Views",
+   327→      "Partitioning",
+   328→      "Docker",
+   329→      "Git CI/CD",
+   330→    ],
+   331→    impactBusiness: [
+   332→      "Exceptions surfaced same-day instead of days late, reducing financial exposure",
+   333→      "Executive reporting moved from T+2 to same-day visibility",
+   334→      "Analyst review time reduced through prioritized exception queues",
+   335→      "Reconciliation became a controlled, auditable daily process",
+   336→    ],
+   337→    impactTechnical: [
+   338→      "Daily reconciliation of 120K+ transactions completed in minutes",
+   339→      "Set-based matching engine eliminated procedural bottlenecks",
+   340→      "Materialized views isolated reporting load from transactional system",
+   341→      "Partitioning strategy enabled efficient date-range scans and archival",
+   342→    ],
+   343→    metrics: [
+   344→      { value: "120K+", label: "Transactions / day" },
+   345→      { value: "8", label: "Source systems integrated" },
+   346→      { value: "T+0", label: "Same-day reporting" },
+   347→      { value: "Min", label: "Reconciliation window" },
+   348→    ],
+   349→  },
+   350→  {
+   351→    id: "field-operations",
+   352→    title: "Distributed Field Operations & Asset Tracking",
+   353→    domain: "Utilities · Field Operations",
+   354→    summary:
+   355→      "A field operations platform tracking assets, work orders, and crew activity across distributed sites, with offline-capable capture and centralized synchronization.",
+   356→    context:
+   357→      "Field crews needed to capture work order activity from remote sites with unreliable connectivity, while operations centers required real-time visibility into asset status and crew disposition.",
+   358→    scale: "60+ sites · 400+ field users · offline-first capture",
+   359→    role: ["Technical Lead", "Architect", "Integration Owner", "DevOps Practitioner"],
+   360→    challenge:
+   361→      "Existing tools assumed constant connectivity, leaving field crews unable to capture work during network outages and creating data sync conflicts when reconnected.",
+   362→    challengePoints: [
+   363→      "Field crews unable to capture work during connectivity outages",
+   364→      "Sync conflicts when multiple sessions modified the same asset",
+   365→      "No centralized visibility into asset status across sites",
+   366→      "Manual dispatch based on stale information",
+   367→    ],
+   368→    architecture: {
+   369→      description:
+   370→        "An offline-first capture model with a synchronization layer: field APEX captures to local state, ORDS REST syncs to central Oracle, and a conflict-resolution engine in PL/SQL reconciles divergent updates.",
+   371→      layers: [
+   372→        { node: "Field Users (400+)", detail: "APEX capture, offline-tolerant" },
+   373→        { node: "ORDS REST Sync API", detail: "Batch push/pull with conflict metadata" },
+   374→        { node: "Conflict Resolution Engine", detail: "PL/SQL, last-writer-wins + rules" },
+   375→        { node: "Central Oracle Database", detail: "Asset registry, work orders, audit log" },
+   376→        { node: "Operations Dashboard (APEX)", detail: "Real-time asset & crew visibility" },
+   377→        { node: "Dispatch Integration", detail: "REST to dispatch & scheduling systems" },
+   378→      ],
+   379→    },
+   380→    decisions: [
+   381→      {
+   382→        problem: "How to handle updates when field sessions diverge during outages",
+   383→        options: [
+   384→          { name: "Last-writer-wins everywhere", note: "Silent data loss risk" },
+   385→          { name: "Full manual conflict review", note: "Doesn't scale to 400 users" },
+   386→          { name: "Rules-based resolution with auditable exceptions", note: "Balances automation & control" },
+   387→        ],
+   388→        decision:
+   389→          "Built a PL/SQL conflict-resolution engine applying field-specific rules, escalating only genuine conflicts to an exception queue.",
+   390→        tradeoff:
+   391→          "Required domain-specific rule design, but automated 95%+ of syncs without data loss.",
+   392→        result:
+   393→          "Field crews captured work continuously through outages with controlled, auditable reconciliation.",
+   394→      },
+   395→      {
+   396→        problem: "How to provide real-time operations visibility without overwhelming the central system",
+   397→        options: [
+   398→          { name: "Full table refresh polling", note: "Unscalable at 60 sites" },
+   399→          { name: "Push notifications to dashboards", note: "Complex infra" },
+   400→          { name: "APEX dashboards on materialized views with scheduled refresh", note: "Pragmatic, controlled load" },
+   401→        ],
+   402→        decision:
+   403→          "Operations dashboards built in APEX on materialized views refreshed on a short, controlled interval.",
+   404→        tradeoff:
+   405→          "Near-real-time rather than true real-time, but kept infrastructure simple and predictable.",
+   406→        result:
+   407→          "Operations centers gained centralized visibility with stable, predictable system load.",
+   408→      },
+   409→    ],
+   410→    stack: [
+   411→      "Oracle APEX",
+   412→      "Oracle Database",
+   413→      "PL/SQL",
+   414→      "ORDS REST",
+   415→      "Docker",
+   416→      "Kubernetes (platform services)",
+   417→      "Git CI/CD",
+   418→      "Monitoring & Logging",
+   419→    ],
+   420→    impactBusiness: [
+   421→      "Field crews maintained productivity through connectivity outages",
+   422→      "Operations centers gained centralized, near-real-time asset visibility",
+   423→      "Dispatch decisions based on current rather than stale information",
+   424→      "Sync conflicts handled automatically with auditable exceptions",
+   425→    ],
+   426→    impactTechnical: [
+   427→      "Offline-first capture model eliminated data loss during outages",
+   428→      "Rules-based conflict resolution automated 95%+ of synchronizations",
+   429→      "Materialized views provided stable dashboard performance at 60 sites",
+   430→      "Containerized platform services simplified deployment across environments",
+   431→    ],
+   432→    metrics: [
+   433→      { value: "60+", label: "Sites connected" },
+   434→      { value: "400+", label: "Field users" },
+   435→      { value: "95%+", label: "Syncs auto-resolved" },
+   436→      { value: "24/7", label: "Operations coverage" },
+   437→    ],
+   438→  },
+   439→];
+   440→
+   441→export const philosophy = {
+   442→  headline: "Architecture is the discipline of making decisions you can live with for a decade.",
+   443→  principles: [
+   444→    {
+   445→      icon: "Layers",
+   446→      title: "Systems over screens",
+   447→      body: "I design the data model, the mutation paths, and the integration contracts first. The UI is a projection of a sound system — never the starting point.",
+   448→    },
+   449→    {
+   450→      icon: "ShieldCheck",
+   451→      title: "Integrity is non-negotiable",
+   452→      body: "Every mutation has one controlled path, one audit trail, and one source of truth. Concurrency, security, and correctness are designed in, not bolted on.",
+   453→    },
+   454→    {
+   455→      icon: "Gauge",
+   456→      title: "Performance is a feature",
+   457→      body: "I read execution plans before I write indexes. Set-based thinking and partitioning strategy are decided at design time, not discovered in production.",
+   458→    },
+   459→    {
+   460→      icon: "GitBranch",
+   461→      title: "Delivery is engineered",
+   462→      body: "If it isn't repeatable, it isn't done. Versioned schemas, automated builds, and gated releases are how enterprise systems stay safe to change.",
+   463→    },
+   464→    {
+   465→      icon: "Users",
+   466→      title: "The business owns the system",
+   467→      body: "I build for operational users and executives, not for demos. Every feature maps to a real workflow and a measurable outcome.",
+   468→    },
+   469→    {
+   470→      icon: "BookOpen",
+   471→      title: "Document the why",
+   472→      body: "Architectural Decision Records outlive teams. I record the problem, the options, the trade-off, and the reasoning — so the next engineer inherits context, not mystery.",
+   473→    },
+   474→  ],
+   475→};
+   476→
+   477→export const careerHighlights = [
+   478→  {
+   479→    year: "2014",
+   480→    title: "Oracle PL/SQL Developer",
+   481→    org: "Enterprise IT",
+   482→    body: "Began building reporting and back-office logic on Oracle Database. Learned to read execution plans and respect the data model.",
+   483→  },
+   484→  {
+   485→    year: "2017",
+   486→    title: "Oracle APEX Developer",
+   487→    org: "Line-of-Business Applications",
+   488→    body: "Delivered departmental APEX applications, graduating to interactive grids, dynamic actions, and shared component architecture.",
+   489→  },
+   490→  {
+   491→    year: "2019",
+   492→    title: "Senior APEX Developer & Integration Engineer",
+   493→    org: "Enterprise Platforms",
+   494→    body: "Owned ORDS REST integration with LDAP/SSO and legacy systems. Introduced versioned deployment for APEX and PL/SQL.",
+   495→  },
+   496→  {
+   497→    year: "2021",
+   498→    title: "Technical Lead",
+   499→    org: "Mission-Critical Systems",
+   500→    body: "Led delivery of the workforce operations platform serving 3,500+ users. Architected row-level security and PL/SQL transactional packages.",
+   501→  },
+   502→  {
+   503→    year: "2023",
+   504→    title: "Enterprise Application Architect",
+   505→    org: "Cross-Portfolio Engineering",
+   506→    body: "Architected reconciliation and field-operations platforms. Introduced Docker & CI/CD for platform services and owned production operations.",
+   507→  },
+   508→  {
+   509→    year: "2025",
+   510→    title: "Senior Oracle APEX Developer & Technical Lead",
+   511→    org: "Enterprise Architecture",
+   512→    body: "Leading architecture, delivery, and operation of business-critical Oracle systems — from data model to Kubernetes-deployed platform services.",
+   513→  },
+   514→];
+   515→
+   516→export type ExpertiseArea = {
+   517→  id: string;
+   518→  label: string;
+   519→  icon: string;
+   520→  tagline: string;
+   521→  intro: string;
+   522→  capabilities: { title: string; description: string; points: string[] }[];
+   523→};
+   524→
+   525→export const apexExpertise: ExpertiseArea = {
+   526→  id: "apex",
+   527→  label: "Oracle APEX",
+   528→  icon: "Layout",
+   529→  tagline: "APEX is not a low-code tool. It is an enterprise application platform.",
+   530→  intro:
+   531→    "I treat Oracle APEX as a full application platform — with the same architectural rigor I would bring to any enterprise framework. Components are shared, logic is centralized in PL/SQL, access is enforced at the database, and deployment is automated.",
+   532→  capabilities: [
+   533→    {
+   534→      title: "Application Architecture",
+   535→      description: "Structuring APEX applications for scale and maintainability.",
+   536→      points: [
+   537→        "Shared components for consistent navigation, lists, and themes",
+   538→        "Page-mode and module separation for complex applications",
+   539→        "Subscription model for reusable components across applications",
+   540→        "Build option groups for environment-specific behavior",
+   541→      ],
+   542→    },
+   543→    {
+   544→      title: "Interactive Reports & Grids",
+   545→      description: "Enterprise-grade data interaction at scale.",
+   546→      points: [
+   547→        "Interactive grids with editable cells and controlled validations",
+   548→        "Optimized report sources via SQL with bind variables",
+   549→        "Saved report variants for operational user workflows",
+   550→        "Pagination and row-fetch tuning for large datasets",
+   551→      ],
+   552→    },
+   553→    {
+   554→      title: "Dynamic Actions & Client Logic",
+   555→      description: "Responsive UX without sacrificing server-side control.",
+   556→      points: [
+   557→        "Declarative dynamic actions for conditional visibility & validation",
+   558→        "AJAX callbacks routed through PL/SQL for security",
+   559→        "JavaScript executed only for presentation, never for business rules",
+   560→      ],
+   561→    },
+   562→    {
+   563→      title: "Authentication & Authorization",
+   564→      description: "Identity and access treated as architecture, not configuration.",
+   565→      points: [
+   566→        "LDAP, SSO, and OAuth authentication schemes",
+   567→        "Authorization schemes scoped to application & page level",
+   568→        "Session state protection across all items",
+   569→        "Row-level security bridged from session context",
+   570→      ],
+   571→    },
+   572→    {
+   573→      title: "Session State Management",
+   574→      description: "Predictable state, no hidden surprises.",
+   575→      points: [
+   576→        "Item protection levels enforced consistently",
+   577→        "Bind variables in all SQL — no string concatenation",
+   578→        "Session state purged and managed for security",
+   579→      ],
+   580→    },
+   581→    {
+   582→      title: "Performance Optimization",
+   583→      description: "APEX is only as fast as the SQL beneath it.",
+   584→      points: [
+   585→        "Report source SQL reviewed against execution plans",
+   586→        "Caching strategies for reference data",
+   587→        "Lazy loading and pagination for large result sets",
+   588→        "Avoiding PL/SQL context switches in hot paths",
+   589→      ],
+   590→    },
+   591→    {
+   592→      title: "Deployment & Version Control",
+   593→      description: "Repeatable, auditable releases — not builder exports.",
+   594→      points: [
+   595→        "SQLcl-driven exports versioned in Git",
+   596→        "CI/CD pipelines with automated smoke tests",
+   597→        "Environment-separated builds with build options",
+   598→        "Rollback strategy for every release",
+   599→      ],
+   600→    },
+   601→    {
+   602→      title: "REST Data Sources & ORDS",
+   603→      description: "APEX as both consumer and provider of services.",
+   604→      points: [
+   605→        "REST Data Sources for external integration",
+   606→        "ORDS modules exposing APEX-backed services",
+   607→        "OAuth-secured APIs with consistent contracts",
+   608→      ],
+   609→    },
+   610→  ],
+   611→};
+   612→
+   613→export const databaseExpertise: ExpertiseArea = {
+   614→  id: "database",
+   615→  label: "Database Engineering",
+   616→  icon: "Database",
+   617→  tagline: "I design data platforms, not only tables.",
+   618→  intro:
+   619→    "The database is where enterprise systems live or die. I design schemas that encode business rules, PL/SQL packages that centralize mutation logic, and indexing strategies validated against real execution plans — not assumptions.",
+   620→  capabilities: [
+   621→    {
+   622→      title: "Data Modeling",
+   623→      description: "Schemas that encode business semantics.",
+   624→      points: [
+   625→        "Relational modeling for transactional systems of record",
+   626→        "Dimensional modeling for analytical workloads",
+   627→        "Constraint-driven integrity: foreign keys, checks, not-null",
+   628→        "Naming conventions and consistent typing",
+   629→      ],
+   630→    },
+   631→    {
+   632→      title: "PL/SQL Architecture",
+   633→      description: "Centralized, auditable business logic.",
+   634→      points: [
+   635→        "Packages grouping related procedures and functions",
+   636→        "Specification/body separation for stable APIs",
+   637→        "Exception handling with meaningful, logged errors",
+   638→        "Autonomous transactions for auditing without rollback side-effects",
+   639→      ],
+   640→    },
+   641→    {
+   642→      title: "Stored Procedures, Functions & Triggers",
+   643→      description: "Controlled mutation paths.",
+   644→      points: [
+   645→        "Procedures as the single entry point for entity mutations",
+   646→        "Functions for pure, reusable computations",
+   647→        "Triggers used sparingly — for auditing and derived columns, not business rules",
+   648→      ],
+   649→    },
+   650→    {
+   651→      title: "Indexing & Query Optimization",
+   652→      description: "Performance designed in, not tuned in panic.",
+   653→      points: [
+   654→        "B-tree and bitmap indexes chosen by access pattern",
+   655→        "Execution plan analysis with EXPLAIN PLAN and DBMS_XPLAN",
+   656→        "Avoiding implicit conversions and non-sargable predicates",
+   657→        "Join methods understood and influenced",
+   658→      ],
+   659→    },
+   660→    {
+   661→      title: "Partitioning Strategy",
+   662→      description: "Scale through structure.",
+   663→      points: [
+   664→        "Range partitioning for time-series data and archival",
+   665→        "List partitioning for categorical segmentation",
+   666→        "Partition pruning for efficient scans",
+   667→        "Local indexes aligned with partitioning",
+   668→      ],
+   669→    },
+   670→    {
+   671→      title: "Security & Auditing",
+   672→      description: "Defense at the data layer.",
+   673→      points: [
+   674→        "Least-privilege schemas and roles",
+   675→        "Row-level security (VPD) policies",
+   676→        "Fine-grained auditing on sensitive tables",
+   677→        "Encrypted columns and credential vaulting",
+   678→      ],
+   679→    },
+   680→    {
+   681→      title: "Data Integrity & Concurrency",
+   682→      description: "Correctness under load.",
+   683→      points: [
+   684→        "Explicit transactions with row-level locking",
+   685→        "Optimistic concurrency where appropriate",
+   686→        "Constraint enforcement as the first line of defense",
+   687→        "Idempotent operations for safe retries",
+   688→      ],
+   689→    },
+   690→  ],
+   691→};
+   692→
+   693→export const integrationExpertise: ExpertiseArea = {
+   694→  id: "integration",
+   695→  label: "Integration Architecture",
+   696→  icon: "Network",
+   697→  tagline: "Enterprise connectivity is a contract, not a connection.",
+   698→  intro:
+   699→    "No enterprise system stands alone. I design integration as a set of explicit, governed contracts — REST APIs with versioning, secure authentication, and predictable failure modes — so that the system remains safe to evolve.",
+   700→  capabilities: [
+   701→    {
+   702→      title: "ORDS REST Services",
+   703→      description: "Oracle as a first-class API provider.",
+   704→      points: [
+   705→        "ORDS module design with resource templates",
+   706→        "REST handlers backed by PL/SQL for security",
+   707→        "Versioned API paths for safe evolution",
+   708→        "Consistent error contracts and status codes",
+   709→      ],
+   710→    },
+   711→    {
+   712→      title: "API Design & Governance",
+   713→      description: "Contracts that survive change.",
+   714→      points: [
+   715→        "Resource-oriented, noun-based routing",
+   716→        "Pagination, filtering, and sorting conventions",
+   717→        "Idempotency keys for safe retries",
+   718→        "Documented schemas with examples",
+   719→      ],
+   720→    },
+   721→    {
+   722→      title: "Authentication & Identity",
+   723→      description: "Federated, standards-based access.",
+   724→      points: [
+   725→        "OAuth 2.0 flows for machine and user clients",
+   726→        "JWT validation and claims-based authorization",
+   727→        "LDAP integration for directory-backed identity",
+   728→        "SSO with session bridging into APEX",
+   729→      ],
+   730→    },
+   731→    {
+   732→      title: "Legacy & Third-Party Integration",
+   733→      description: "Connecting old systems safely.",
+   734→      points: [
+   735→        "Adapter patterns for heterogeneous protocols",
+   736→        "Scheduled batch synchronization with audit",
+   737→        "Canonical data models to decouple systems",
+   738→        "Anti-corruption layers at integration boundaries",
+   739→      ],
+   740→    },
+   741→    {
+   742→      title: "Data Synchronization",
+   743→      description: "Consistency across boundaries.",
+   744→      points: [
+   745→        "Event-driven sync where supported",
+   746→        "Change-data-capture patterns for near-real-time",
+   747→        "Conflict resolution rules for bidirectional sync",
+   748→        "Reconciliation jobs to verify consistency",
+   749→      ],
+   750→    },
+   751→    {
+   752→      title: "Resilience & Failure Handling",
+   753→      description: "Systems that degrade gracefully.",
+   754→      points: [
+   755→        "Circuit breakers for external dependencies",
+   756→        "Retry with exponential backoff and jitter",
+   757→        "Dead-letter queues for failed operations",
+   758→        "Idempotent consumers for safe reprocessing",
+   759→      ],
+   760→    },
+   761→  ],
+   762→};
+   763→
+   764→export const devopsExpertise: ExpertiseArea = {
+   765→  id: "devops",
+   766→  label: "DevOps & Platform",
+   767→  icon: "Container",
+   768→  tagline: "I own delivery from development to production.",
+   769→  intro:
+   770→    "Enterprise credibility requires engineering the delivery pipeline as carefully as the application. I containerize platform services, automate releases through CI/CD, and operate production with monitoring, logging, and recovery strategy.",
+   771→  capabilities: [
+   772→    {
+   773→      title: "Containers & Orchestration",
+   774→      description: "Portable, predictable environments.",
+   775→      points: [
+   776→        "Docker images for application platform services",
+   777→        "Kubernetes manifests with resource limits and probes",
+   778→        "Helm charts for repeatable deployments",
+   779→        "Environment-separated configuration via ConfigMaps/Secrets",
+   780→      ],
+   781→    },
+   782→    {
+   783→      title: "CI/CD Pipelines",
+   784→      description: "Every change is built, tested, and gated.",
+   785→      points: [
+   786→        "Git-based pipelines triggered on merge",
+   787→        "SQLcl-driven schema and APEX deployment",
+   788→        "Automated smoke tests before release",
+   789→        "Manual approval gates for production",
+   790→      ],
+   791→    },
+   792→    {
+   793→      title: "Environment Management",
+   794→      description: "Parity across the lifecycle.",
+   795→      points: [
+   796→        "Dev, test, staging, and production parity",
+   797→        "Data masking for non-production environments",
+   798→        "Reproducible environment provisioning",
+   799→        "Controlled, logged schema migrations",
+   800→      ],
+   801→    },
+   802→    {
+   803→      title: "Monitoring & Observability",
+   804→      description: "You operate what you can see.",
+   805→      points: [
+   806→        "Application and database metrics dashboards",
+   807→        "Centralized logging with structured events",
+   808→        "Alerting on SLOs, not just thresholds",
+   809→        "Tracing for request flow across services",
+   810→      ],
+   811→    },
+   812→    {
+   813→      title: "Backup & Recovery",
+   814→      description: "Recovery is designed, not hoped for.",
+   815→      points: [
+   816→        "RMAN and logical backup strategies",
+   817→        "Point-in-time recovery capability",
+   818→        "Tested restore procedures",
+   819→        "Documented RTO and RPO per system",
+   820→      ],
+   821→    },
+   822→    {
+   823→      title: "Infrastructure Automation",
+   824→      description: "Infrastructure as code, not click-ops.",
+   825→      points: [
+   826→        "Declarative configuration under version control",
+   827→        "Reproducible provisioning scripts",
+   828→        "Secrets managed in vaults, not repos",
+   829→        "Drift detection and remediation",
+   830→      ],
+   831→    },
+   832→  ],
+   833→};
+   834→
+   835→export type TechCategory = {
+   836→  id: string;
+   837→  label: string;
+   838→  icon: string;
+   839→  description: string;
+   840→  technologies: { name: string; note: string }[];
+   841→};
+   842→
+   843→export const techEcosystem: TechCategory[] = [
+   844→  {
+   845→    id: "oracle",
+   846→    label: "Oracle Ecosystem",
+   847→    icon: "Database",
+   848→    description: "The core platform for the systems I architect and operate.",
+   849→    technologies: [
+   850→      { name: "Oracle Database 19c / 23ai", note: "Systems of record, partitioning, RLS" },
+   851→      { name: "Oracle APEX 22.2 / 24.1", note: "Enterprise application platform" },
+   852→      { name: "ORDS", note: "REST services & API layer" },
+   853→      { name: "PL/SQL", note: "Centralized business logic" },
+   854→      { name: "SQLcl", note: "Automated, scriptable deployment" },
+   855→      { name: "Oracle REST Data Services", note: "API gateway into the database" },
+   856→    ],
+   857→  },
+   858→  {
+   859→    id: "application",
+   860→    label: "Application Development",
+   861→    icon: "Layout",
+   862→    description: "Frameworks and patterns for building business applications.",
+   863→    technologies: [
+   864→      { name: "Oracle APEX", note: "Primary enterprise application platform" },
+   865→      { name: "PL/SQL Web Toolkit", note: "Low-level HTTP handling where needed" },
+   866→      { name: "JavaScript / TypeScript", note: "Client-side presentation logic" },
+   867→      { name: "HTML / CSS", note: "Theming and responsive UI" },
+   868→    ],
+   869→  },
+   870→  {
+   871→    id: "backend",
+   872→    label: "Backend & APIs",
+   873→    icon: "Server",
+   874→    description: "Service-layer engineering and API design.",
+   875→    technologies: [
+   876→      { name: "ORDS REST", note: "Oracle-backed REST APIs" },
+   877→      { name: "OAuth 2.0 / JWT", note: "Authentication & authorization" },
+   878→      { name: "REST API Design", note: "Resource-oriented, versioned contracts" },
+   879→      { name: "Java / Spring Boot", note: "Ancillary platform services" },
+   880→    ],
+   881→  },
+   882→  {
+   883→    id: "database",
+   884→    label: "Data Engineering",
+   885→    icon: "Database",
+   886→    description: "Modeling, performance, and integrity at the data layer.",
+   887→    technologies: [
+   888→      { name: "Oracle SQL", note: "Set-based thinking, analytics" },
+   889→      { name: "PL/SQL Packages", note: "Transactional logic & APIs" },
+   890→      { name: "Partitioning", note: "Range & list strategies" },
+   891→      { name: "Materialized Views", note: "Aggregation & isolation" },
+   892→      { name: "Execution Plans", note: "DBMS_XPLAN, optimization" },
+   893→    ],
+   894→  },
+   895→  {
+   896→    id: "devops",
+   897→    label: "DevOps & Platform",
+   898→    icon: "Container",
+   899→    description: "Delivery, operations, and infrastructure maturity.",
+   900→    technologies: [
+   901→      { name: "Docker", note: "Containerized platform services" },
+   902→      { name: "Kubernetes", note: "Orchestration & scaling" },
+   903→      { name: "Git", note: "Version control & branching strategy" },
+   904→      { name: "CI/CD", note: "Automated, gated releases" },
+   905→      { name: "Linux", note: "Server administration & scripting" },
+   906→      { name: "Monitoring / Logging", note: "Observability & alerting" },
+   907→    ],
+   908→  },
+   909→  {
+   910→    id: "security",
+   911→    label: "Security & Identity",
+   912→    icon: "ShieldCheck",
+   913→    description: "Defense-in-depth across layers.",
+   914→    technologies: [
+   915→      { name: "Row-Level Security", note: "VPD policies at the database" },
+   916→      { name: "LDAP / SSO", note: "Federated identity" },
+   917→      { name: "OAuth 2.0", note: "Token-based authorization" },
+   918→      { name: "Auditing", note: "Fine-grained auditing & traceability" },
+   919→      { name: "Secrets Management", note: "Vaulted credentials" },
+   920→    ],
+   921→  },
+   922→  {
+   923→    id: "integration",
+   924→    label: "Integration",
+   925→    icon: "Network",
+   926→    description: "Connecting enterprise systems safely.",
+   927→    technologies: [
+   928→      { name: "REST APIs", note: "ORDS-backed service contracts" },
+   929→      { name: "Data Synchronization", note: "Batch & event-driven sync" },
+   930→      { name: "Legacy Adapters", note: "Anti-corruption layers" },
+   931→      { name: "Message Queues", note: "Asynchronous, resilient processing" },
+   932→    ],
+   933→  },
+   934→  {
+   935→    id: "frontend",
+   936→    label: "Frontend & UX",
+   937→    icon: "MonitorSmartphone",
+   938→    description: "Presentation layer and user experience.",
+   939→    technologies: [
+   940→      { name: "APEX Universal Theme", note: "Responsive, themed UI" },
+   941→      { name: "Interactive Grids", note: "Enterprise data interaction" },
+   942→      { name: "Dynamic Actions", note: "Declarative client behavior" },
+   943→      { name: "Responsive Design", note: "Mobile & desktop parity" },
+   944→    ],
+   945→  },
+   946→];
+   947→
+   948→export type Article = {
+   949→  id: string;
+   950→  title: string;
+   951→  category: string;
+   952→  excerpt: string;
+   953→  readTime: string;
+   954→  date: string;
+   955→  highlights: string[];
+   956→};
+   957→
+   958→export const articles: Article[] = [
+   959→  {
+   960→    id: "apex-as-platform",
+   961→    title: "Oracle APEX Is an Enterprise Application Platform, Not a Low-Code Tool",
+   962→    category: "Oracle APEX",
+   963→    excerpt:
+   964→      "Why the distinction matters: treating APEX as a platform demands shared components, centralized PL/SQL logic, and automated deployment — the same rigor as any enterprise framework.",
+   965→    readTime: "8 min read",
+   966→    date: "2025-09-12",
+   967→    highlights: [
+   968→      "Shared components and subscription models for consistency",
+   969→      "Centralized mutation paths through PL/SQL packages",
+   970→      "Versioned, CI/CD-driven deployment replacing builder exports",
+   971→    ],
+   972→  },
+   973→  {
+   974→    id: "read-the-plan",
+   975→    title: "Read the Execution Plan Before You Write the Index",
+   976→    category: "Performance",
+   977→    excerpt:
+   978→      "Indexing by intuition creates more problems than it solves. A disciplined workflow: read the plan, understand the access path, then decide — with examples.",
+   979→    readTime: "10 min read",
+   980→    date: "2025-08-03",
+   981→    highlights: [
+   982→      "EXPLAIN PLAN and DBMS_XPLAN as primary tools",
+   983→      "Recognizing table scans vs. index access",
+   984→      "Set-based thinking vs. row-by-row processing",
+   985→    ],
+   986→  },
+   987→  {
+   988→    id: "rls-not-filters",
+   989→    title: "Row-Level Security Beats Application Filters Every Time",
+   990→    category: "Database Engineering",
+   991→    excerpt:
+   992→      "Enforcing access control at the database with VPD policies eliminates an entire class of data-leak bugs — regardless of how the data is queried.",
+   993→    readTime: "7 min read",
+   994→    date: "2025-06-21",
+   995→    highlights: [
+   996→      "VPD policies enforced at the database engine",
+   997→      "Session context bridging from APEX login",
+   998→      "Consistent protection across SQL, reports, and APIs",
+   999→    ],
+  1000→  },
+  1001→  {
+  1002→    id: "apex-deployment",
+  1003→    title: "Repeatable APEX Deployment With SQLcl and CI/CD",
+  1004→    category: "DevOps",
+  1005→    excerpt:
+  1006→      "Manual builder exports don't scale. A versioned, automated pipeline exporting APEX and PL/SQL via SQLcl turns release day into a non-event.",
+  1007→    readTime: "9 min read",
+  1008→    date: "2025-05-10",
+  1009→    highlights: [
+  1010→      "SQLcl exports versioned in Git",
+  1011→      "Automated smoke tests before release",
+  1012→      "Blue-green APEX builds with rollback",
+  1013→    ],
+  1014→  },
+  1015→  {
+  1016→    id: "integration-contracts",
+  1017→    title: "Design Integration as a Contract, Not a Connection",
+  1018→    category: "Integration Architecture",
+  1019→    excerpt:
+  1020→      "Enterprise systems evolve safely when integration is governed by explicit contracts: versioned APIs, consistent error shapes, and predictable failure modes.",
+  1021→    readTime: "8 min read",
+  1022→    date: "2025-03-18",
+  1023→    highlights: [
+  1024→      "Resource-oriented, versioned REST contracts",
+  1025→      "Idempotency for safe retries",
+  1026→      "Anti-corruption layers at boundaries",
+  1027→    ],
+  1028→  },
+  1029→  {
+  1030→    id: "set-based-thinking",
+  1031→    title: "Set-Based Thinking: The PL/SQL Performance Discipline",
+  1032→    category: "PL/SQL",
+  1033→    excerpt:
+  1034→      "Row-by-row procedural logic is the most common cause of PL/SQL performance problems. Thinking in sets transforms slow loops into minutes-long operations.",
+  1035→    readTime: "11 min read",
+  1036→    date: "2025-01-27",
+  1037→    highlights: [
+  1038→      "Bulk collect and FORALL patterns",
+  1039→      "SQL-driven matching instead of nested loops",
+  1040→      "When procedural logic is actually justified",
+  1041→    ],
+  1042→  },
+  1043→];
+  1044→
+  1045→export const aboutBio = {
+  1046→  lead: "I design systems that solve complex operational problems.",
+  1047→  paragraphs: [
+  1048→    "For over a decade I have architected, built, and operated business-critical applications on the Oracle stack — from the data model to the deployment pipeline. My work serves 3,500+ enterprise users across workforce operations, financial reconciliation, and distributed field systems.",
+  1049→    "I am not a developer who happens to know Oracle. I am an enterprise application architect who believes the database is the foundation of trustworthy software, that APEX is a serious platform when treated as one, and that delivery discipline is what separates production systems from prototypes.",
+  1050→    "My approach is layered: the schema encodes the business, PL/SQL centralizes the mutation paths, ORDS exposes governed contracts, APEX projects a sound system to users, and CI/CD keeps the whole thing safe to change. Every layer is designed deliberately, documented honestly, and operated ownership.",
+  1051→  ],
+  1052→  methodology: [
+  1053→    {
+  1054→      step: "01",
+  1055→      title: "Understand the operational reality",
+  1056→      body: "Before any design, I sit with the users who run the process. The architecture must serve the workflow, not the other way around.",
+  1057→    },
+  1058→    {
+  1059→      step: "02",
+  1060→      title: "Model the data and the integrity",
+  1061→      body: "The schema and its constraints are the contract. I design the system of record first, with explicit mutation paths and security policies.",
+  1062→    },
+  1063→    {
+  1064→      step: "03",
+  1065→      title: "Centralize the business logic",
+  1066→      body: "PL/SQL packages own validation, transactions, and auditing. The UI and APIs are projections of that logic — never the source of truth.",
+  1067→    },
+  1068→    {
+  1069→      step: "04",
+  1070→      title: "Engineer the delivery",
+  1071→      body: "Versioned, automated, gated. If a release can't be repeated, it isn't ready. Rollback is designed in, not improvised.",
+  1072→    },
+  1073→    {
+  1074→      step: "05",
+  1075→      title: "Operate with ownership",
+  1076→      body: "I run what I build. Monitoring, logging, backup, and recovery are part of the deliverable — not someone else's problem.",
+  1077→    },
+  1078→  ],
+  1079→  leadership: [
+  1080→    {
+  1081→      icon: "Users",
+  1082→      title: "I lead by making decisions explicit",
+  1083→      body: "Every significant decision is recorded as an ADR: the problem, the options, the trade-off, the reasoning. Teams inherit context, not guesswork.",
+  1084→    },
+  1085→    {
+  1086→      icon: "GraduationCap",
+  1087→      title: "I raise the level of everyone around me",
+  1088→      body: "Code reviews, architecture sessions, and pairing focused on principles — not nitpicks. The goal is engineers who think in systems.",
+  1089→    },
+  1090→    {
+  1091→      icon: "Target",
+  1092→      title: "I keep the business outcome in view",
+  1093→      body: "Technology serves the operation. I push back on gold-plating and keep delivery tied to measurable business value.",
+  1094→    },
+  1095→  ],
+  1096→};
+  1097→
+  1098→export const navItems = [
+  1099→  { id: "home", label: "Home" },
+  1100→  { id: "about", label: "About" },
+  1101→  { id: "case-studies", label: "Case Studies" },
+  1102→  { id: "apex", label: "APEX Expertise" },
+  1103→  { id: "database", label: "Database" },
+  1104→  { id: "integration", label: "Integration" },
+  1105→  { id: "devops", label: "DevOps" },
+  1106→  { id: "ecosystem", label: "Tech Ecosystem" },
+  1107→  { id: "articles", label: "Articles" },
+  1108→] as const;
+  1109→
+  1110→export type ViewId = (typeof navItems)[number]["id"];
+  1111→
