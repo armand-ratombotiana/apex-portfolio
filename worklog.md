@@ -242,3 +242,24 @@ Work Log:
 Stage Summary:
 - Portfolio fully rebranded to RATOMBOTIANA Armand Judicael. Monogram "AJ", Madagascar location, updated email.
 - Structure (9 views) preserved — verified working.
+
+---
+Task ID: 8
+Agent: Orchestrator
+Task: Switch to light theme default + simplify UX (consolidate nav 9→6)
+
+Work Log:
+- Changed `defaultTheme` from "dark" to "light" in `src/app/layout.tsx` ThemeProvider
+- Consolidated navigation from 9 items → 6: Home, About, Case Studies, Expertise, Tech Ecosystem, Articles
+- Merged the 4 deep-technical pages (APEX, Database, Integration, DevOps) into a single "Expertise" view
+- Created `src/components/portfolio/sections/expertise-section.tsx` — wrapper with shadcn Tabs (4 domain tabs: Oracle APEX / Database Engineering / Integration Architecture / DevOps & Platform), each tab lazily renders the existing full section component with a motion fade transition
+- Updated `navItems` + `ViewId` type in `src/lib/portfolio-data.ts` (removed apex/database/integration/devops ids; added 'expertise')
+- Updated `src/app/page.tsx` router: removed 4 individual view branches, added single 'expertise' branch routing to ExpertiseSection; updated dynamic title map
+- Remapped onNavigate calls: home-section 'apex' → 'expertise' (Explore Expertise CTA); about-section 'apex' → 'expertise'
+- Lint clean; dev server compiles (200)
+
+Stage Summary:
+- Default theme is now light (clean, executive, high-contrast on white canvas)
+- Navigation simplified to 6 items — much cleaner primary nav
+- All 4 expertise domains still fully accessible under one tabbed Expertise page (no content lost)
+- Browser-verified: light theme renders, 6-item nav, Expertise tabs switch correctly, home CTA routes to Expertise, zero console errors

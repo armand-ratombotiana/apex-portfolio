@@ -1098,10 +1098,7 @@ export const navItems = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
   { id: "case-studies", label: "Case Studies" },
-  { id: "apex", label: "APEX Expertise" },
-  { id: "database", label: "Database" },
-  { id: "integration", label: "Integration" },
-  { id: "devops", label: "DevOps" },
+  { id: "expertise", label: "Expertise" },
   { id: "ecosystem", label: "Tech Ecosystem" },
   { id: "articles", label: "Articles" },
 ] as const;

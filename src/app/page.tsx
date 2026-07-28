@@ -8,10 +8,7 @@ import { type ViewId } from '@/lib/portfolio-data'
 import HomeSection from '@/components/portfolio/sections/home-section'
 import AboutSection from '@/components/portfolio/sections/about-section'
 import CaseStudiesSection from '@/components/portfolio/sections/case-studies-section'
-import ApexSection from '@/components/portfolio/sections/apex-section'
-import DatabaseSection from '@/components/portfolio/sections/database-section'
-import IntegrationSection from '@/components/portfolio/sections/integration-section'
-import DevOpsSection from '@/components/portfolio/sections/devops-section'
+import ExpertiseSection from '@/components/portfolio/sections/expertise-section'
 import EcosystemSection from '@/components/portfolio/sections/ecosystem-section'
 import ArticlesSection from '@/components/portfolio/sections/articles-section'
 
@@ -33,10 +30,7 @@ export default function Home() {
       home: 'RATOMBOTIANA Armand Judicael — Senior Oracle APEX Developer & Technical Lead',
       about: 'About — Enterprise Application Architect',
       'case-studies': 'Enterprise Case Studies — Oracle APEX Architecture',
-      apex: 'Oracle APEX Expertise — Enterprise Application Platform',
-      database: 'Database Engineering — Oracle PL/SQL & Performance',
-      integration: 'Integration Architecture — ORDS, REST, SSO',
-      devops: 'DevOps & Platform Engineering — Kubernetes, CI/CD',
+      expertise: 'Expertise — APEX, Database, Integration & DevOps',
       ecosystem: 'Technology Ecosystem — Oracle Enterprise Stack',
       articles: 'Technical Articles — Oracle, PL/SQL, Architecture',
     }
@@ -59,10 +53,7 @@ export default function Home() {
             {view === 'home' && <HomeSection onNavigate={navigate} />}
             {view === 'about' && <AboutSection onNavigate={navigate} />}
             {view === 'case-studies' && <CaseStudiesSection />}
-            {view === 'apex' && <ApexSection />}
-            {view === 'database' && <DatabaseSection />}
-            {view === 'integration' && <IntegrationSection />}
-            {view === 'devops' && <DevOpsSection />}
+            {view === 'expertise' && <ExpertiseSection />}
             {view === 'ecosystem' && <EcosystemSection />}
             {view === 'articles' && <ArticlesSection />}
           </motion.div>

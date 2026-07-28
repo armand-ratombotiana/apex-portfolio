@@ -290,7 +290,7 @@ function ClosingCTA({ onNavigate }: { onNavigate?: (view: ViewId) => void }) {
             <Button
               size="lg"
               variant="outline"
-              onClick={() => onNavigate?.('apex')}
+              onClick={() => onNavigate?.('expertise')}
               className="w-full sm:w-auto"
             >
               Explore expertise

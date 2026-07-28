@@ -132,7 +132,7 @@ function Hero({ onNavigate }: { onNavigate?: (view: ViewId) => void }) {
               <Button
                 size="lg"
                 variant="outline"
-                onClick={() => onNavigate?.('apex')}
+                onClick={() => onNavigate?.('expertise')}
               >
                 Explore Expertise
               </Button>
