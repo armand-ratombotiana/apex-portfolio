@@ -4,9 +4,8 @@
  */
 
 export const profile = {
-  name: "Adrian Cole",
-  initials: "AC",
-  role: "Senior Oracle APEX Developer & Technical Lead",
+  name: "RATOMBOTIANA Armand Judicael",
+  initials: "AJ",
   subroles: [
     "Enterprise Application Architect",
     "Oracle Database Engineer",
@@ -18,9 +17,9 @@ export const profile = {
     "Architecting Enterprise Applications Powered by Oracle Technology",
   supporting:
     "Senior Oracle APEX Developer and Technical Lead designing secure, scalable business systems used by thousands of enterprise users — from data model to deployment.",
-  location: "Nairobi, Kenya · Remote / Hybrid",
+  location: "Antananarivo, Madagascar · Remote / Hybrid",
   availability: "Open to enterprise architecture & technical lead engagements",
-  email: "adrian.cole@enterprise-architect.dev",
+  email: "armand.ratombotiana@oracle-architect.dev",
   yearsExperience: 11,
   usersServed: "3,500+",
   applicationsDelivered: 40,

@@ -225,3 +225,20 @@ Stage Summary:
 - All core user flows verified end-to-end in the browser.
 - Site is interactive, responsive, accessible (semantic nav, dialog roles, keyboard nav), with dark/light theme.
 - Task complete — portfolio is production-ready for preview.
+
+---
+Task ID: 7
+Agent: Orchestrator
+Task: Rebrand portfolio to "RATOMBOTIANA Armand Judicael" and simplify branding
+
+Work Log:
+- Updated `src/lib/portfolio-data.ts`: profile.name → "RATOMBOTIANA Armand Judicael", initials → "AJ", email → "armand.ratombotiana@oracle-architect.dev", location → "Antananarivo, Madagascar · Remote / Hybrid"
+- Updated `src/app/layout.tsx`: profileName const → new name (drives SEO metadata, OpenGraph, schema.org Person)
+- Updated `src/app/page.tsx`: home view document.title → new name
+- Confirmed zero remaining references to "Adrian Cole" / "adrian.cole" in src/
+- Lint clean; dev server compiles (200)
+- Browser-verified: document.title, header monogram ("AJ" + "RATOMBOTIANA Armand Judicael"), and footer all render the new identity
+
+Stage Summary:
+- Portfolio fully rebranded to RATOMBOTIANA Armand Judicael. Monogram "AJ", Madagascar location, updated email.
+- Structure (9 views) preserved — verified working.

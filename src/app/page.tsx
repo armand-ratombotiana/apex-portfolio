@@ -30,7 +30,7 @@ export default function Home() {
   // Update document title on view change for SEO/UX
   React.useEffect(() => {
     const titles: Record<ViewId, string> = {
-      home: 'Adrian Cole — Senior Oracle APEX Developer & Technical Lead',
+      home: 'RATOMBOTIANA Armand Judicael — Senior Oracle APEX Developer & Technical Lead',
       about: 'About — Enterprise Application Architect',
       'case-studies': 'Enterprise Case Studies — Oracle APEX Architecture',
       apex: 'Oracle APEX Expertise — Enterprise Application Platform',

@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 const siteUrl = "https://enterprise-architect.dev";
-const profileName = "Adrian Cole";
+const profileName = "RATOMBOTIANA Armand Judicael";
 const profileRole =
   "Senior Oracle APEX Developer & Technical Lead | Oracle Database Engineer | Enterprise Application Architect";
 
