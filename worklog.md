@@ -263,3 +263,27 @@ Stage Summary:
 - Navigation simplified to 6 items — much cleaner primary nav
 - All 4 expertise domains still fully accessible under one tabbed Expertise page (no content lost)
 - Browser-verified: light theme renders, 6-item nav, Expertise tabs switch correctly, home CTA routes to Expertise, zero console errors
+
+---
+Task ID: 9
+Agent: Orchestrator
+Task: Improve UI/UX for clearer, more concise interface
+
+Work Log:
+- Refined `shared/section.tsx`: tightened Section padding (py-16/24 → py-14/20), reduced SectionHeader heading scale (md:text-5xl → md:text-4xl) and description (lg → base), narrowed max-width (3xl → 2xl) for crisper measure
+- Rewrote `home-section.tsx` — trimmed from 8 sections to 6 focused sections:
+  • Removed standalone TrustStrip (folded trust tech inline into hero footer as compact dot-separated mono chips with "Stack" label)
+  • Removed TechEcosystemPreview (redundant — has its own dedicated view)
+  • Kept: Hero, Capabilities, Featured Case Studies, Philosophy, Career Timeline, Contact CTA
+- Hero refinements: reduced min-height (88vh → 76vh), tighter type leading, smaller top margins, cleaner CTA spacing
+- Capability cards: removed busy Separator, replaced bullet chevrons with minimal accent dots, tightened padding, smaller icon tiles (10→9)
+- Featured case studies: rounded-2xl → rounded-xl, tighter padding, smaller metric numbers, made "Read full case study" a real button (was static text)
+- Philosophy/Career cards: tightened padding and type sizes
+- Contact CTA: smaller heading scale, shorter copy, removed redundant decorative blur blob
+- Alternating section backgrounds (muted/30 on Case Studies + Career) for visual rhythm without borders-only
+- Lint clean; browser-verified: 6 sections render, hero 891px (was ~taller), zero console errors, mobile nav intact
+
+Stage Summary:
+- Home page is now clearer and more concise: 6 focused sections vs 8, tighter type scale, more whitespace, less visual clutter
+- Trust indicators integrated into hero instead of a separate band
+- No content lost — Tech Ecosystem still has its own full page

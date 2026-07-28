@@ -50,7 +50,7 @@ export function Section({
   id?: string
 }) {
   return (
-    <section id={id} className={cn('py-16 sm:py-24', className)}>
+    <section id={id} className={cn('py-14 sm:py-20', className)}>
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">{children}</div>
     </section>
   )
@@ -86,13 +86,13 @@ export function SectionHeader({
   className?: string
 }) {
   return (
-    <Reveal className={cn('max-w-3xl', align === 'center' && 'mx-auto text-center', className)}>
+    <Reveal className={cn('max-w-2xl', align === 'center' && 'mx-auto text-center', className)}>
       {eyebrow && <Eyebrow className={cn(align === 'center' && 'justify-center')}>{eyebrow}</Eyebrow>}
-      <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
+      <h2 className="mt-3 text-balance text-2xl font-semibold tracking-tight sm:text-3xl md:text-4xl">
         {title}
       </h2>
       {description && (
-        <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">{description}</p>
+        <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground sm:text-base">{description}</p>
       )}
     </Reveal>
   )
